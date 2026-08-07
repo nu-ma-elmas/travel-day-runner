@@ -1,0 +1,13 @@
+{
+  "name": "Deadline-Driven Lightweight SDD",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  "forwardPorts": [5173],
+  "portsAttributes": {
+    "5173": { "label": "Vite development server", "onAutoForward": "notify" }
+  },
+  "postCreateCommand": "npm install --global @openai/codex@0.146.0 && npm ci",
+  "remoteUser": "node"
+}
