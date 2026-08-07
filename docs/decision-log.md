@@ -4,17 +4,17 @@
 
 This machine-readable list is filled by `$initialize-project` and must remain distinct from later product decisions.
 
-- app_name: `__APP_NAME__`
-- app_slug: `__APP_SLUG__`
-- app_description: `__APP_DESCRIPTION__`
-- github_owner: `__GITHUB_OWNER__`
-- repository_name: `__REPOSITORY_NAME__`
-- selected_profile: `NOT_SELECTED`
-- primary_implementation_agent: `NOT_SELECTED`
-- initialized_at: `NOT_INITIALIZED`
-- deadline_at: `NOT_INITIALIZED`
-- deadline_derivation: `NOT_INITIALIZED`
-- slug_derivation: `NOT_INITIALIZED`
+- app_name: `Travel Day Runner`
+- app_slug: `travel-day-runner`
+- app_description: `すでに作成済みの1日旅行計画を、旅行当日に迷わず実行するためのスマートフォン向けWebアプリ。`
+- github_owner: `nu-ma-elmas`
+- repository_name: `travel-day-runner`
+- selected_profile: `daily-local-app`
+- primary_implementation_agent: `claude-code`
+- initialized_at: `2026-08-07T01:47:12+00:00`
+- deadline_at: `2026-08-08T01:47:12+00:00`
+- deadline_derivation: `default`
+- slug_derivation: `explicit`
 - human_work_budget_hours: `3`
 - max_monthly_fixed_cost_jpy: `0`
 

@@ -26,22 +26,22 @@
 
 This section is structurally updated by `$initialize-project`; it is independent of Template development status.
 
-- app_name: `__APP_NAME__`
-- app_slug: `__APP_SLUG__`
-- github_owner: `__GITHUB_OWNER__`
-- repository_name: `__REPOSITORY_NAME__`
-- initialization_status: `NOT_INITIALIZED`
-- selected_profile: `NOT_SELECTED`
-- primary_implementation_agent: `NOT_SELECTED`
-- initialized_at: `NOT_INITIALIZED`
-- deadline_at: `NOT_INITIALIZED`
+- app_name: `Travel Day Runner`
+- app_slug: `travel-day-runner`
+- github_owner: `nu-ma-elmas`
+- repository_name: `travel-day-runner`
+- initialization_status: `INITIALIZED_AWAITING_MVP_SPEC`
+- selected_profile: `daily-local-app`
+- primary_implementation_agent: `claude-code`
+- initialized_at: `2026-08-07T01:47:12+00:00`
+- deadline_at: `2026-08-08T01:47:12+00:00`
 - human_work_budget_hours: `3`
 - max_monthly_fixed_cost_jpy: `0`
-- placeholder_check: `NOT_RUN`
-- npm_ci: `NOT_RUN`
-- lint: `NOT_RUN`
-- test: `NOT_RUN`
-- build: `NOT_RUN`
-- initialized_mode_validation: `NOT_RUN`
-- diff_check: `NOT_RUN`
-- next_step: `$initialize-project`
+- placeholder_check: `PASS`
+- npm_ci: `PASS`
+- lint: `PASS`
+- test: `PASS`
+- build: `PASS`
+- initialized_mode_validation: `PASS`
+- diff_check: `PASS`
+- next_step: `$prepare-mvp`

@@ -27,10 +27,10 @@ AIと人間が迷わない仕様を実装前に確定し、品質を落とさず
 
 次の値は `$initialize-project` が実際の値へ置換する。Template Repositoryのままではtokenが残っている。
 
-- App name: `__APP_NAME__`
-- App description: `__APP_DESCRIPTION__`
-- Repository: `__GITHUB_OWNER__/__REPOSITORY_NAME__`
-- Package slug: `__APP_SLUG__`
+- App name: `Travel Day Runner`
+- App description: `すでに作成済みの1日旅行計画を、旅行当日に迷わず実行するためのスマートフォン向けWebアプリ。`
+- Repository: `nu-ma-elmas/travel-day-runner`
+- Package slug: `travel-day-runner`
 
 ## 4. 対象
 
