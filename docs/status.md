@@ -30,7 +30,7 @@ This section is structurally updated by `$initialize-project`; it is independent
 - app_slug: `travel-day-runner`
 - github_owner: `nu-ma-elmas`
 - repository_name: `travel-day-runner`
-- initialization_status: `INITIALIZED_AWAITING_MVP_SPEC`
+- initialization_status: `MVP_SPEC_APPROVED`
 - selected_profile: `daily-local-app`
 - primary_implementation_agent: `claude-code`
 - initialized_at: `2026-08-07T01:47:12+00:00`
@@ -44,4 +44,60 @@ This section is structurally updated by `$initialize-project`; it is independent
 - build: `PASS`
 - initialized_mode_validation: `PASS`
 - diff_check: `PASS`
-- next_step: `$prepare-mvp`
+- mvp_specification: `MVP_SPEC_APPROVED` (Retry 1 uses the frozen reduced specification; the specification text itself is unchanged by Review #3)
+- stage_3_attempt_1: `FAIL`
+- attempt_1_formal_deadline: `2026-08-08T10:47:12+09:00`
+- attempt_1_failure_reason: `Specification preparation and independent reviews left insufficient time for implementation, every Mandatory Gate, independent Code Review, AgentShield, GitHub Pages publication, and Production smartphone Human Verification`
+- attempt_1_review_history: `Initial review BLOCKED; blockers resolved; deadline-insufficiency review BLOCKED; scope reduced; re-review BLOCKED; Attempt 1 FAIL`
+- retry: `Retry 1`
+- retry_started_at: `2026-08-08T09:32:00+09:00`
+- retry_formal_deadline: `2026-08-09T09:32:00+09:00`
+- retry_timezone: `Asia/Tokyo`
+- retry_result: `IN_PROGRESS`
+- previous_specification_reviews: `BLOCKED` (`docs/mvp-spec-review.md` and `docs/mvp-spec-review-2.md`; retained as Attempt 1 history)
+- specification_review: `APPROVED` (Retry 1; `docs/mvp-spec-review-3.md`, reviewed at `2026-08-08T12:46:57+09:00`; BLOCKER 0)
+- specification_review_follow_up: `FOLLOW_UP 1 — preserve the implementation-order deviation in final reporting (Decision MVP-013); open, non-blocking`
+- ready_to_implement: `YES`
+- unresolved_blockers: `0`
+- formal_deadline: `2026-08-09T09:32:00+09:00` (Retry 1; independent of immutable initialization/Attempt 1 deadline_at)
+- deadline_failure_rule: `If Retry 1 cannot complete implementation and every Mandatory Gate, record Retry 1 as FAIL without changing Attempt 1 or extending either deadline`
+- next_step: `Production smartphone Human Verification. The independent specification review, the independent Merge Readiness Re-review, and the single AgentShield scan are all APPROVED, and GitHub Pages publication is executed by the Publication Goal. Retry 1 stays IN_PROGRESS and must not be recorded as PASS until the smartphone Human Verification is performed by a human.`
+
+### Retry 1 implementation record
+
+- process_deviation: `Human-authorized. The user explicitly authorized starting the Retry 1 Claude Code MVP implementation before the Retry 1 independent specification review (docs/travel-day-runner-retry-1.md section 1, Decision MVP-013). Specification review status was not falsified by the implementation session; the Retry 1 independent specification review was afterwards run in a separate session and returned APPROVED (docs/mvp-spec-review-3.md). This deviation is preserved as-is and must not be reported as the standard specification-before-implementation order (Review #3 FOLLOW_UP 1).`
+- implementation_agent: `claude-code`
+- implementation_status: `IMPLEMENTATION_COMPLETE`
+- implementation_scope: `Frozen MVP scope only; no feature outside docs/mvp-spec.md and docs/travel-day-runner-retry-1.md`
+- added_production_dependency: `zod@4.4.3` (Decision MVP-014; no development dependency added)
+- implementation_npm_ci: `PASS`
+- implementation_lint: `PASS`
+- implementation_test: `PASS` (6 files, 101 tests)
+- implementation_build: `PASS`
+- implementation_diff_check: `PASS` (`git diff --check` and staged `git diff --cached --check`)
+- implementation_local_check: `PASS` (`vite preview`: `/travel-day-runner/` HTML plus built JS and CSS all return 200)
+- template_validate: `NOT RUN` (initialized-mode validator is not part of this implementation goal)
+- automated_coverage_gap: `The IndexedDB adapter is covered only through an API-interaction test against an in-repository stand-in, because jsdom provides no IndexedDB and no polyfill dependency is approved. Real IndexedDB behaviour must be confirmed in the Production smartphone Human Verification.`
+- known_advisory: `npm audit reports 1 pre-existing high advisory in the transitive development package nanoid; not introduced by this implementation and not part of the shipped bundle`
+- independent_code_review: `APPROVED` (Retry 1 independent Merge Readiness Re-review, run in a separate session; not self-approved by the implementation or publication session)
+- independent_code_review_history: `First Merge Readiness Review BLOCKED (BLOCKER 1: current-state documents still recorded the Retry 1 specification review as MVP_SPEC_AWAITING_REVIEW / NOT_RUN / Ready to implement NO, contradicting the formal APPROVED result in docs/mvp-spec-review-3.md); document-state synchronization applied to docs/mvp-spec.md, docs/implementation-plan.md, docs/status.md; independent Merge Readiness Re-review APPROVED with BLOCKER 0`
+- independent_code_review_blocker_1: `RESOLVED` (confirmed by the independent Merge Readiness Re-review)
+- merge_ready: `YES`
+- release_gate_ready: `YES`
+- unresolved_implementation_blockers: `0`
+
+#### Retry 1 AgentShield security review
+
+- agentshield: `SECURITY_APPROVED` (Retry 1; distinct from the Template Development Status AgentShield entry above, which records a Template-level scan and is not this project's release evidence)
+- agentshield_scope: `Travel Day Runner Retry 1 MVP publication candidate`
+- agentshield_command: `npx -y ecc-agentshield@1.4.0 scan --path .`
+- agentshield_version: `1.4.0`
+- agentshield_timestamp: `2026-08-08T11:28:01Z`
+- agentshield_grade: `A (100/100)`
+- agentshield_findings: `0` (Critical 0, High 0, Medium 0, Low 0)
+- agentshield_blockers: `None`
+- agentshield_runs: `1` (run exactly once per docs/quality-gates.md section 4; not re-run during the Publication Goal, and `--fix` was never used)
+- agentshield_non_blocking_finding_1: `The approved seed contains a real one-day itinerary and becomes world-readable once published to GitHub Pages. Recorded as a non-blocking finding; it is not grounds for changing the approved MVP scope. No secret, credential, or personally identifying information was found in the publication candidate.`
+- known_dependency_advisory: `nanoid@3.3.16` — 1 known high advisory in a development-only transitive dependency. `npm audit --omit=dev` reports 0 vulnerabilities, it is absent from the production tree and from the shipped bundle, and it is not a release blocker. Status: `FOLLOW_UP` (Post-MVP). No dependency upgrade and no `npm audit fix` performed in this goal.
+- publication: `IN_PROGRESS`
+- production_human_verification: `NOT_RUN`
