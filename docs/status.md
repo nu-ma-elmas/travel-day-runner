@@ -99,5 +99,27 @@ This section is structurally updated by `$initialize-project`; it is independent
 - agentshield_runs: `1` (run exactly once per docs/quality-gates.md section 4; not re-run during the Publication Goal, and `--fix` was never used)
 - agentshield_non_blocking_finding_1: `The approved seed contains a real one-day itinerary and becomes world-readable once published to GitHub Pages. Recorded as a non-blocking finding; it is not grounds for changing the approved MVP scope. No secret, credential, or personally identifying information was found in the publication candidate.`
 - known_dependency_advisory: `nanoid@3.3.16` — 1 known high advisory in a development-only transitive dependency. `npm audit --omit=dev` reports 0 vulnerabilities, it is absent from the production tree and from the shipped bundle, and it is not a release blocker. Status: `FOLLOW_UP` (Post-MVP). No dependency upgrade and no `npm audit fix` performed in this goal.
-- publication: `IN_PROGRESS`
+- publication: `PUBLICATION_BLOCKED` (see the Retry 1 publication record below)
 - production_human_verification: `NOT_RUN`
+
+### Retry 1 publication record
+
+- publication_result: `PUBLICATION_BLOCKED`
+- publication_blocker: `Git authentication failure. The devcontainer has no GitHub write credential, so the reviewed publication candidate cannot be pushed and the GitHub Pages deployment workflow cannot be triggered. This requires a human operation and was not bypassed.`
+- publication_target: `GitHub Pages` (`daily-local-app` Profile; Decision MVP-005)
+- publication_candidate_commit: `e88985bb1a2b609899407756c30536990ca982a4`
+- publication_candidate_commit_message: `feat: implement Travel Day Runner Retry 1 MVP`
+- publication_candidate_branch: `main` (local; `origin/main` is still at `8df255d92be0fe3eb93c6acb49fcbf21aaa84a38`)
+- unpushed_commits: `2` (`e255ee0` initialization commit and `e88985b` Retry 1 MVP publication candidate)
+- vite_base: `/travel-day-runner/` (`vite.config.ts`; matches the Profile contract)
+- expected_production_url: `https://nu-ma-elmas.github.io/travel-day-runner/`
+- production_url_state: `HTTP 404` (checked during this goal; GitHub Pages has not served this project yet)
+- github_pages_workflow: `.github/workflows/deploy-pages.yml` — triggers on push to `main` and on `workflow_dispatch`; runs `npm ci`, lint, test, build, then `actions/configure-pages`, `upload-pages-artifact` from `dist`, and `deploy-pages`
+- github_pages_source_setting: `UNVERIFIED` — the repository Pages source must be set to `GitHub Actions`; this could not be read without an authenticated GitHub credential
+- github_actions_deployment: `NOT_RUN`
+- production_smoke_test: `NOT_RUN` (blocked; no production artifact exists yet)
+- local_production_artifact_smoke: `PASS` — `vite preview` against the production `dist` returned HTTP 200 for `/travel-day-runner/` HTML, the built JS, and the built CSS, with the emitted asset URLs correctly prefixed by `/travel-day-runner/`. This is pre-publication evidence only and is not a substitute for the production smoke test.
+- publication_quality_gates: `npm ci PASS`, `npm run lint PASS`, `npm run test PASS` (6 files, 101 tests), `npm run build PASS`, `git diff --check PASS`, `git diff --cached --check PASS`
+- excluded_from_commit: `.devcontainer/devcontainer.json` and `.devcontainer/devcontainer-lock.json` carry unrelated local development-environment feature changes. They are not part of the MVP implementation, the review-state synchronization, or the AgentShield evidence, so they were deliberately left uncommitted.
+- human_action_required: `Authenticate to GitHub with push access to nu-ma-elmas/travel-day-runner, push main, confirm the Pages source is GitHub Actions, and confirm the Deploy GitHub Pages workflow succeeds.`
+- retry_1_result: `IN_PROGRESS` — Retry 1 is not PASS. Publication is incomplete and the Production smartphone Human Verification is still `PENDING`.
